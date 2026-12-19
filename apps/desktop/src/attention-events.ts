@@ -149,8 +149,9 @@ export class DesktopAttentionChannel implements DesktopHostChannel {
     const messages = this.options.messages()
     const title = messages.aboutProduct
     const body = messages[MESSAGE_FIELD[kind]]
-    // 5 秒冷却：同类事件短时间内只弹一次，避免刷屏。
-    const timer = setTimeout(() => { this.#cooldown.delete(kind) }, 5000)
+    // 同类事件短时间内只弹一次，避免刷屏。session-done 因多个 agent 可能同时完成，用更长窗口聚合。
+    const cooldownMs = kind === 'session-done' ? 30000 : 5000
+    const timer = setTimeout(() => { this.#cooldown.delete(kind) }, cooldownMs)
     this.#cooldown.set(kind, timer)
     const sent = dbusNotify(title, body)
     dbg(`DESKTOP show kind=${kind} dbusSent=${sent}`)
