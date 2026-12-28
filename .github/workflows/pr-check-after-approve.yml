@@ -47,7 +47,7 @@ jobs:
         run: echo '::error::Approve Check skipped head-diff because the Operator could not be verified. See the Resolve review target step.'
 
       # The head checkout is only the Git repository the check fetches into; it needs no files and runs no code.
-      - uses: actions/checkout@v7.0.1
+      - uses: actions/checkout@v7
         if: steps.target.outcome == 'skipped' || (steps.target.outcome == 'success' && steps.target.outputs.found == 'true' && steps.target.outputs.draft == 'false')
         with:
           ref: ${{ github.event.pull_request.head.sha }}
